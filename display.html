@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll Display</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="display-container">
+    <h1>PAYROLL PROGRAM</h1>
+
+    <div id="payrollOutput"></div>
+
+    <button onclick="window.location.href='index.html'">BACK</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("payrollData"));
+
+    if (data) {
+      document.getElementById("payrollOutput").innerHTML = `
+        <p><b>ID:</b> ${data.idNumber}</p>
+        <p><b>NAME:</b> ${data.lastName}, ${data.firstName} ${data.middleName.charAt(0)}.</p>
+        <p><b>POSITION:</b> ${data.position}</p>
+        <br>
+        <p><b>RATE:</b> ${data.rate.toFixed(2)}</p>
+        <p><b>DAYS:</b> ${data.days}</p>
+        <p><b>GROSS PAY:</b> ${data.grossPay.toFixed(2)}</p>
+        <br>
+        <p><b>DEDUCTIONS</b></p>
+        <p>SSS (5%): ${data.sss.toFixed(2)}</p>
+        <p>PAG-IBIG (3%): ${data.pagibig.toFixed(2)}</p>
+        <p>PHILHEALTH (2%): ${data.philhealth.toFixed(2)}</p>
+        <p>TAX (5%): ${data.tax.toFixed(2)}</p>
+        <p><b>TOTAL DEDUCTION:</b> ${data.totalDeduction.toFixed(2)}</p>
+        <br>
+        <p><b>NET PAY:</b> ${data.netPay.toFixed(2)}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
